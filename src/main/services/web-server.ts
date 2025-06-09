@@ -11,16 +11,10 @@ import { errorMw } from '../middlewares/error'
 import { logMwFactory } from '../middlewares/log'
 import { notFound } from '../middlewares/not-found'
 import { RichError } from '../types/middlewares'
-import {
-  RegisterApp,
-  StaticWebServerable,
-  WebServerable,
-  WebServerConfig,
-} from '../types/web-server'
-import { fromCallback, staticImplements, toExpressErrorMw } from '../utils/helper'
+import { RegisterApp, WebServerable, WebServerConfig } from '../types/web-server'
+import { fromCallback, toExpressErrorMw } from '../utils/helper'
 import { ServiceBase } from './service-base'
 
-@staticImplements<StaticWebServerable>()
 class WebServer extends ServiceBase<WebServerConfig> implements WebServerable {
   public static readonly defaultConfig: WebServerConfig = {
     gitVersion: true,

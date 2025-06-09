@@ -1,9 +1,6 @@
-import { StaticGatewayTimeoutErrorable } from '../types/errors'
-import { staticImplements } from '../utils/helper'
 import { HttpError } from './http-error'
 import { ErrorCode, ErrorStatusCode } from './http-error-codes'
 
-@staticImplements<StaticGatewayTimeoutErrorable>()
 class GatewayTimeoutError extends HttpError {
   public static readonly defaultMessage = 'Service did not respond in time'
   constructor(

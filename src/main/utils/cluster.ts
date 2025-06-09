@@ -13,12 +13,11 @@ import * as mkdirp from 'mkdirp'
 import { cpus } from 'os'
 import { Logger } from 'winston'
 
-import { Clusterable, ClusterConfig, StaticClusterable } from '../types/cluster'
-import { repeat, staticImplements } from './helper'
+import { Clusterable, ClusterConfig } from '../types/cluster'
+import { repeat } from './helper'
 
 const defaultWorkers = cpus().length
 
-@staticImplements<StaticClusterable>()
 class Cluster implements Clusterable {
   protected _log: Logger
 
