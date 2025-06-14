@@ -1,6 +1,7 @@
 import { log } from './log'
 import { webServer } from './server'
 import { Workerable } from './types/worker'
+import { kafkaConsumer, kafkaProducer } from './kafka'
 
 const worker: Workerable = {
   handleSignal: async (name) => {
@@ -22,12 +23,17 @@ const worker: Workerable = {
       }
     })
     webServer.init()
+    await kafkaProducer.start()
+    await kafkaConsumer.start()
+    // await kafkaConsumer.subscribe()
     await webServer.start()
     log.info(`/!\\ to stop worker : kill -s SIGTERM ${process.pid}`)
   },
   shutdown: async (exitCode = 1) => {
     try {
       await webServer.stop()
+      await kafkaProducer.stop()
+      await kafkaProducer.stop()
       process.exit(exitCode)
     } catch (err) {
       log.error(err)

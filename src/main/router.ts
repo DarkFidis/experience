@@ -9,6 +9,7 @@ import * as corsFactory from 'cors'
 import { helloWorldMw } from './middlewares/hello-world'
 import { RegisterApp } from './types/web-server'
 import { toExpressMw } from './utils/helper'
+import { kafkaRouter } from './routes/kafka'
 
 const jsonBodyParserMw = jsonBodyParserFactory()
 const urlencodedBodyParserMw = urlencodedBodyParserFactory({ extended: false })
@@ -19,4 +20,5 @@ const corsMw = corsFactory()
 export const registerApp: RegisterApp = (app) => {
   app.use(corsMw, cookieParserMw, jsonBodyParserMw, urlencodedBodyParserMw, rawBodyParserMw)
   app.get('/', toExpressMw(helloWorldMw))
+  app.use('/kafka', kafkaRouter)
 }
