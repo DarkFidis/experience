@@ -1,9 +1,11 @@
 import * as express from 'express'
-import { producerMw } from '../middlewares/kafka'
+import { createTopicUserMw, producerMw } from '../middlewares/kafka'
 import { toExpressMw } from '../utils/helper'
 
 const kafkaRouter = express.Router()
 
-kafkaRouter.post('/', toExpressMw(producerMw))
+kafkaRouter.post('/produce', toExpressMw(producerMw))
+kafkaRouter.post('/addUser', toExpressMw(createTopicUserMw))
+
 
 export { kafkaRouter }
