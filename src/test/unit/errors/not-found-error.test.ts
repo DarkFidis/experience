@@ -9,7 +9,7 @@ describe('not found error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ NotFoundError } = require('../../../main/errors/not-found-error'))
   })
-  test('should return a NotFoundError instance', () => {
+  it('should return a NotFoundError instance', () => {
     // When
     const error = new NotFoundError()
     // Then
@@ -22,7 +22,7 @@ describe('not found error unit tests', () => {
       undefined,
     )
   })
-  test('should return a NotFoundError instance given message and orig', () => {
+  it('should return a NotFoundError instance given message and orig', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')

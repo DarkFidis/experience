@@ -61,7 +61,7 @@ describe('web server unit tests', () => {
     ;({ WebServer } = require('../../../main/services/web-server'))
   })
   describe('WebServer', () => {
-    test('should provide a default config', () => {
+    it('should provide a default config', () => {
       // Then
       expect(WebServer.defaultConfig).toEqual({
         gitVersion: true,
@@ -75,7 +75,7 @@ describe('web server unit tests', () => {
       })
     })
     describe('constructor', () => {
-      test('should return an instance', () => {
+      it('should return an instance', () => {
         // When
         const result = new WebServer(log)
         // Then
@@ -98,7 +98,7 @@ describe('web server unit tests', () => {
         })
       })
       describe('end', () => {
-        test('should close the web server and return true', async () => {
+        it('should close the web server and return true', async () => {
           // When
           const result = await webServer.end()
           // Then
@@ -107,7 +107,7 @@ describe('web server unit tests', () => {
           expect(webServer.server.removeAllListeners).toHaveBeenCalledTimes(1)
           expect(webServer.server.close).toHaveBeenCalledTimes(1)
         })
-        test('should return false given undefined server', async () => {
+        it('should return false given undefined server', async () => {
           // Given
           webServer._server = undefined
           // When
@@ -115,7 +115,7 @@ describe('web server unit tests', () => {
           // Then
           expect(result).toBe(false)
         })
-        test('should close server sockets', async () => {
+        it('should close server sockets', async () => {
           // Given
           const socket = { destroy: jest.fn() }
           webServer._sockets = [socket]
@@ -125,7 +125,7 @@ describe('web server unit tests', () => {
           expect(result).toBe(true)
           expect(socket.destroy).toHaveBeenCalledWith()
         })
-        test('should reject given close throws error', async () => {
+        it('should reject given close throws error', async () => {
           // Given
           const errorMessage = 'oops'
           webServer.server.close.mockImplementation(() => {
@@ -159,7 +159,7 @@ describe('web server unit tests', () => {
         afterEach(() => {
           webServer._config = { ...WebServer.defaultConfig }
         })
-        test('should initialize the server given defaults', () => {
+        it('should initialize the server given defaults', () => {
           // Given
           const opt: Optional<Partial<WebServerConfig>> = undefined
           // When
@@ -185,7 +185,7 @@ describe('web server unit tests', () => {
           webServer._config = {}
           fsPromises.unlink.mockImplementation()
         })
-        test('should create a http server listening on given port', async () => {
+        it('should create a http server listening on given port', async () => {
           // Given
           webServer._sockets = []
           webServer.config.listen = {
@@ -222,12 +222,12 @@ describe('web server unit tests', () => {
           )
           expect(webServer.server).toBeTruthy()
           expect(webServer.server.address).toHaveBeenCalled()
-          expect(webServer.url).toEqual(`http://127.0.0.1:${webServer.config.listen.port}`)
+          expect(webServer.url).toBe(`http://127.0.0.1:${webServer.config.listen.port}`)
           expect(mockHttpServer.on).toHaveBeenCalledWith('connection', expect.any(Function))
           expect(socket.once).toHaveBeenCalledWith('close', expect.any(Function))
-          expect(webServer._sockets.length).toBe(0)
+          expect(webServer._sockets).toHaveLength(0)
         })
-        test('should create a https server listening on given port', async () => {
+        it('should create a https server listening on given port', async () => {
           // Given
           webServer._sockets = []
           webServer.config.tls = true
@@ -265,12 +265,12 @@ describe('web server unit tests', () => {
           )
           expect(webServer.server).toBeTruthy()
           expect(webServer.server.address).toHaveBeenCalled()
-          expect(webServer.url).toEqual(`https://127.0.0.1:${webServer.config.listen.port}`)
+          expect(webServer.url).toBe(`https://127.0.0.1:${webServer.config.listen.port}`)
           expect(mockHttpsServer.on).toHaveBeenCalledWith('connection', expect.any(Function))
           expect(socket.once).toHaveBeenCalledWith('close', expect.any(Function))
-          expect(webServer._sockets.length).toBe(0)
+          expect(webServer._sockets).toHaveLength(0)
         })
-        test('should create a https server listening on given port with given agent options', async () => {
+        it('should create a https server listening on given port with given agent options', async () => {
           // Given
           webServer._sockets = []
           const serverOptions: ServerOptions = {
@@ -315,12 +315,12 @@ describe('web server unit tests', () => {
           )
           expect(webServer.server).toBeTruthy()
           expect(webServer.server.address).toHaveBeenCalled()
-          expect(webServer.url).toEqual(`https://127.0.0.1:${webServer.config.listen.port}`)
+          expect(webServer.url).toBe(`https://127.0.0.1:${webServer.config.listen.port}`)
           expect(mockHttpsServer.on).toHaveBeenCalledWith('connection', expect.any(Function))
           expect(socket.once).toHaveBeenCalledWith('close', expect.any(Function))
-          expect(webServer._sockets.length).toBe(0)
+          expect(webServer._sockets).toHaveLength(0)
         })
-        test('should create a server listening on given port given a base url in config', async () => {
+        it('should create a server listening on given port given a base url in config', async () => {
           // Given
           webServer._sockets = []
           webServer.config.baseUrl = 'mybaseurl'
@@ -358,9 +358,9 @@ describe('web server unit tests', () => {
           expect(webServer.url).toEqual(webServer.config.baseUrl)
           expect(mockHttpServer.on).toHaveBeenCalledWith('connection', expect.any(Function))
           expect(socket.once).toHaveBeenCalledWith('close', expect.any(Function))
-          expect(webServer._sockets.length).toBe(0)
+          expect(webServer._sockets).toHaveLength(0)
         })
-        test('should throw an error given undefined app', async () => {
+        it('should throw an error given undefined app', async () => {
           // Given
           webServer._app = undefined
           // When
@@ -376,7 +376,7 @@ describe('web server unit tests', () => {
           }
           throw new Error('Promise did not reject')
         })
-        test('should throw an error given unlink unix socket fail', async () => {
+        it('should throw an error given unlink unix socket fail', async () => {
           // Given
           webServer.config.listen = { path: 'my unix socket' }
           const error = new Error('oops')
@@ -394,7 +394,7 @@ describe('web server unit tests', () => {
           }
           throw new Error('Promise did not reject')
         })
-        test('should create a server without url given no server address', async () => {
+        it('should create a server without url given no server address', async () => {
           // Given
           webServer.config.listen = { port: 12345 }
           when(createHttpServer).calledWith(webServer.app).mockReturnValue(mockHttpServer)
@@ -422,7 +422,7 @@ describe('web server unit tests', () => {
           }
           throw new Error('Promise did not reject')
         })
-        test('should create a server listening on given unix socket path', async () => {
+        it('should create a server listening on given unix socket path', async () => {
           // Given
           webServer.config.listen = { path: 'my unix socket' }
           when(createHttpServer).calledWith(webServer.app).mockReturnValue(mockHttpServer)
@@ -443,9 +443,9 @@ describe('web server unit tests', () => {
           )
           expect(mockHttpServer.address).toHaveBeenCalled()
           expect(webServer.server).toBe(mockHttpServer)
-          expect(webServer.url).toEqual(`http://unix:${webServer.config.listen.path}:`)
+          expect(webServer.url).toBe(`http://unix:${webServer.config.listen.path}:`)
         })
-        test('should run given a new unix socket', async () => {
+        it('should run given a new unix socket', async () => {
           // Given
           webServer.config.listen = { path: 'my unix socket' }
           const error = new Error('file does not exist')
@@ -471,7 +471,7 @@ describe('web server unit tests', () => {
           )
           expect(mockHttpServer.address).toHaveBeenCalled()
           expect(webServer.server).toBe(mockHttpServer)
-          expect(webServer.url).toEqual(`http://unix:${webServer.config.listen.path}:`)
+          expect(webServer.url).toBe(`http://unix:${webServer.config.listen.path}:`)
         })
       })
       describe('registerMw', () => {
@@ -496,7 +496,7 @@ describe('web server unit tests', () => {
           registerPingMw.mockRestore()
           registerLogMw.mockRestore()
         })
-        test('should register middlewares', () => {
+        it('should register middlewares', () => {
           // Given
           const errorExpressMw = jest.fn()
           when(toExpressErrorMw).calledWith(errorMw).mockReturnValue(errorExpressMw)
@@ -510,9 +510,9 @@ describe('web server unit tests', () => {
           expect(toExpressErrorMw).toHaveBeenCalledWith(errorMw)
           expect(app.use).toHaveBeenCalledWith(errorExpressMw)
         })
-        test('should register middlewares given registerAppMw is defined', () => {
+        it('should register middlewares given registerAppMw is defined', () => {
           // Given
-          webServer.registerApp = jest.fn()
+          jest.spyOn(webServer, 'registerApp').mockImplementation()
           const errorExpressMw = jest.fn()
           when(toExpressErrorMw).calledWith(errorMw).mockReturnValue(errorExpressMw)
           // When
@@ -529,7 +529,7 @@ describe('web server unit tests', () => {
         })
       })
       describe('registerLogMw', () => {
-        test('should register log middleware', () => {
+        it('should register log middleware', () => {
           // Given
           const app = express()
           const logMw = jest.fn()
@@ -542,7 +542,7 @@ describe('web server unit tests', () => {
         })
       })
       describe('disableEtag', () => {
-        test('should not disable etag given etag config', () => {
+        it('should not disable etag given etag config', () => {
           // Given
           webServer._config = { etag: true }
           const app = express()
@@ -551,7 +551,7 @@ describe('web server unit tests', () => {
           // Then
           expect(app.disable).not.toHaveBeenCalled()
         })
-        test('should disable etag by default', () => {
+        it('should disable etag by default', () => {
           // Given
           webServer._config = {}
           const app = express()
@@ -562,7 +562,7 @@ describe('web server unit tests', () => {
         })
       })
       describe('setTrustProxy', () => {
-        test('should set trust proxy', () => {
+        it('should set trust proxy', () => {
           // Given
           webServer._config = { trustProxy: '127.0.0.1' }
           const app = express()
@@ -571,7 +571,7 @@ describe('web server unit tests', () => {
           // Then
           expect(app.set).toHaveBeenCalledWith('trust proxy', webServer.config.trustProxy)
         })
-        test('should not set trust proxy given trust proxy is undefined in config', () => {
+        it('should not set trust proxy given trust proxy is undefined in config', () => {
           // Given
           webServer._config = {}
           const app = express()
@@ -582,7 +582,7 @@ describe('web server unit tests', () => {
         })
       })
       describe('registerPingMw', () => {
-        test('should register ping middleware', () => {
+        it('should register ping middleware', () => {
           // Given
           webServer._config = { ping: true }
           const app = express()
@@ -600,7 +600,7 @@ describe('web server unit tests', () => {
           // Then
           expect(app.get).toHaveBeenCalledWith('/ping', expect.any(Function))
         })
-        test('should not register ping middleware given ping is false in config', () => {
+        it('should not register ping middleware given ping is false in config', () => {
           // Given
           webServer._config = { ping: false }
           const app = express()

@@ -20,6 +20,8 @@ export interface Helperable {
   ) => RequestHandler
 }
 
+export type AsyncIterator<T, U> = (item: T, index: number, ar: T[]) => Promise<U>
+
 export type Callback<T> = (err: unknown, value?: T) => void
 
 export type Modify<T, R> = Omit<T, keyof R> & R

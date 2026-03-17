@@ -2,7 +2,7 @@ import { log } from './log'
 import { webServer } from './server'
 import { Workerable } from './types/worker'
 
-const worker: Workerable = {
+export const worker: Workerable = {
   handleSignal: async (name) => {
     log.info(`received ${name} signal : stopping`)
     await worker.shutdown()
@@ -35,5 +35,3 @@ const worker: Workerable = {
     }
   },
 }
-
-export = worker

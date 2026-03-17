@@ -9,7 +9,7 @@ describe('gateway timeout error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ GatewayTimeoutError } = require('../../../main/errors/gateway-timeout-error'))
   })
-  test('should return a GatewayTimeoutError instance', () => {
+  it('should return a GatewayTimeoutError instance', () => {
     // When
     const error = new GatewayTimeoutError()
     // Then
@@ -22,7 +22,7 @@ describe('gateway timeout error unit tests', () => {
       undefined,
     )
   })
-  test('should return a GatewayTimeoutError instance given message and orig', () => {
+  it('should return a GatewayTimeoutError instance given message and orig', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')

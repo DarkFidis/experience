@@ -1,4 +1,4 @@
-import * as express from 'express'
+import express from 'express'
 import { promises as fsPromises } from 'fs'
 import { createServer as createHttpServer, Server as HttpServer } from 'http'
 import { createServer as createHttpsServer, Server as HttpsServer } from 'https'
@@ -11,16 +11,10 @@ import { errorMw } from '../middlewares/error'
 import { logMwFactory } from '../middlewares/log'
 import { notFound } from '../middlewares/not-found'
 import { RichError } from '../types/middlewares'
-import {
-  RegisterApp,
-  StaticWebServerable,
-  WebServerable,
-  WebServerConfig,
-} from '../types/web-server'
-import { fromCallback, staticImplements, toExpressErrorMw } from '../utils/helper'
+import { RegisterApp, WebServerable, WebServerConfig } from '../types/web-server'
+import { fromCallback, toExpressErrorMw } from '../utils/helper'
 import { ServiceBase } from './service-base'
 
-@staticImplements<StaticWebServerable>()
 class WebServer extends ServiceBase<WebServerConfig> implements WebServerable {
   public static readonly defaultConfig: WebServerConfig = {
     gitVersion: true,
@@ -106,10 +100,19 @@ class WebServer extends ServiceBase<WebServerConfig> implements WebServerable {
       }
     }
     const listenOpts = omitBy(this.config.listen, isNil)
-    const createServer = this.config.tls ? createHttpsServer : createHttpServer
-    const server = this.config.serverOptions
-      ? createServer(this.config.serverOptions, app)
-      : createServer(app)
+
+    let server
+
+    if (this._config.tls) {
+      server = this._config.serverOptions
+        ? createHttpsServer(this._config.serverOptions, this._app)
+        : createHttpsServer(this._app)
+    } else {
+      server = this._config.serverOptions
+        ? createHttpServer(this._config.serverOptions, this._app)
+        : createHttpServer(this._app)
+    }
+
     await fromCallback<void>((cb) => {
       server.listen(listenOpts, () => {
         cb(undefined)

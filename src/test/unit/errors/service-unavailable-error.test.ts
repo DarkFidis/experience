@@ -9,7 +9,7 @@ describe('service unavailable error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ ServiceUnavailableError } = require('../../../main/errors/service-unavailable-error'))
   })
-  test('should return a ServiceUnavailableError instance', () => {
+  it('should return a ServiceUnavailableError instance', () => {
     // When
     const error = new ServiceUnavailableError()
     // Then
@@ -22,7 +22,7 @@ describe('service unavailable error unit tests', () => {
       undefined,
     )
   })
-  test('should return a ServiceUnavailableError instance given message and orig', () => {
+  it('should return a ServiceUnavailableError instance given message and orig', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')

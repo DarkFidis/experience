@@ -9,7 +9,7 @@ describe('bad request error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ BadRequestError } = require('../../../main/errors/bad-request-error'))
   })
-  test('should return a BadRequestError instance', () => {
+  it('should return a BadRequestError instance', () => {
     // When
     const error = new BadRequestError()
     // Then
@@ -21,7 +21,7 @@ describe('bad request error unit tests', () => {
       undefined,
     )
   })
-  test('should return a BadRequestError instance given message and orig', () => {
+  it('should return a BadRequestError instance given message and orig', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')

@@ -1,0 +1,7 @@
+// This file is made only for eslint. It is used to lint but not to build
+// It includes all *.ts files rather than src/**/*.ts
+{
+  "extends": "./tsconfig.json",
+  "include": ["**/*.ts"],
+  "exclude": ["dist", "tmp", "node_modules"]
+}

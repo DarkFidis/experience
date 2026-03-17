@@ -8,3 +8,6 @@ tmp/
 .gitversion
 *.tgz
 .DS_Store
+
+#Tests
+junit-*.xml

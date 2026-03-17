@@ -1,9 +1,6 @@
-import { StaticServiceUnavailableErrorable } from '../types/errors'
-import { staticImplements } from '../utils/helper'
 import { HttpError } from './http-error'
 import { ErrorCode, ErrorStatusCode } from './http-error-codes'
 
-@staticImplements<StaticServiceUnavailableErrorable>()
 class ServiceUnavailableError extends HttpError {
   public static defaultMessage = 'The service is currently unavailable'
   constructor(

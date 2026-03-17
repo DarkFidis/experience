@@ -8,4 +8,5 @@ export interface LogConfig {
 export interface Config {
   cluster: ClusterConfig
   log: LogConfig
+  maxRequestSize: number
 }

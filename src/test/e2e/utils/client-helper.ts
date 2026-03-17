@@ -1,19 +1,31 @@
-import got from 'got'
+import got, { Got } from 'got'
 
-import { ClientHelper } from '../../types/e2e-utils'
+class E2EClient {
+  private _client: Got
+  private _baseUrl: string
 
-const clientHelper: ClientHelper = {
-  baseUrl: 'http://localhost:8342',
-  client: got,
-  init: () => {
-    const { webServer } = require('../../../main/server')
+  constructor() {
+    this._baseUrl = 'http://localhost:8342'
+    this._client = got
+  }
+
+  public get client(): Got {
+    return this._client
+  }
+
+  public get baseUrl(): string {
+    return this._baseUrl
+  }
+
+  public async init() {
+    const { webServer } = await import('../../../main/server')
     if (process.env.BASE_URL) {
-      clientHelper.baseUrl = process.env.BASE_URL
+      this._baseUrl = process.env.BASE_URL
     } else if (webServer.url) {
-      clientHelper.baseUrl = webServer.url
+      this._baseUrl = webServer.url
     }
-    clientHelper.client = got.extend({
-      prefixUrl: clientHelper.baseUrl,
+    this._client = got.extend({
+      prefixUrl: this._baseUrl,
       responseType: 'json',
       retry: {
         limit: 0,
@@ -23,7 +35,7 @@ const clientHelper: ClientHelper = {
         request: 5000,
       },
     })
-  },
+  }
 }
 
-export = clientHelper
+export const clientHelper = new E2EClient()

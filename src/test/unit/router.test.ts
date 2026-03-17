@@ -45,6 +45,7 @@ describe('router unit tests', () => {
     cookieParserMw = jest.fn()
     when(cookieParserFactory).calledWith().mockReturnValue(cookieParserMw)
     ;({ registerApp } = require('../../main/router'))
+    // eslint-disable-next-line jest/no-standalone-expect
     expect(cookieParserFactory).toHaveBeenNthCalledWith(1)
     const expressMock: jest.Mocked<typeof jestExpress> = jest.fn(
       jestExpress as ((...args: unknown[]) => unknown) | undefined,
@@ -54,7 +55,7 @@ describe('router unit tests', () => {
     express = require('express')
   })
   describe('registerApp', () => {
-    test('should register app middlewares', () => {
+    it('should register app middlewares', () => {
       // Given
       const app = express()
       const helloWorldExpressMw = jest.fn()

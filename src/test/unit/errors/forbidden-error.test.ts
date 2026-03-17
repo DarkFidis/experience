@@ -9,7 +9,7 @@ describe('forbidden error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ ForbiddenError } = require('../../../main/errors/forbidden-error'))
   })
-  test('should return a ForbiddenError instance', () => {
+  it('should return a ForbiddenError instance', () => {
     // When
     const error = new ForbiddenError()
     // Then
@@ -21,7 +21,7 @@ describe('forbidden error unit tests', () => {
       undefined,
     )
   })
-  test('should return a ForbiddenError instance given message and orig', () => {
+  it('should return a ForbiddenError instance given message and orig', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')

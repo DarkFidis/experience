@@ -1,6 +1,6 @@
 {
   "*.ts": [
     "eslint",
-    "jest --coverage -c src/test/staged/jest.config.js --findRelatedTests"
+    "jest --coverage -c src/test/staged/jest.config.ts --findRelatedTests"
   ]
 }

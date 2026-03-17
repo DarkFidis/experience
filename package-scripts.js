@@ -1,7 +1,9 @@
-const { join, relative } = require('path')
-const { concurrent, series } = require('nps-utils')
-const { engines } = require('./package.json')
+import { dirname, join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { concurrent, series }  from 'nps-utils'
+import packageJson from './package.json' with { type: 'json' }
 
+const __dirname = dirname(fileURLToPath(import.meta.url))
 const baseDir = relative(process.cwd(), __dirname) || '.'
 const env = process.env.NODE_ENV || 'production'
 
@@ -15,7 +17,7 @@ const jestOpts = {
 
 const scriptNamePerEnv = (scriptName) => `nps ${scriptName}.${env}`
 
-module.exports = {
+export default {
   scripts: {
     beautify: {
       default: {
@@ -38,7 +40,7 @@ module.exports = {
       },
       nodeversion: {
         description: 'build .node-version file',
-        script: `echo '${engines.node}' > ${join(baseDir, '.node-version')}`,
+        script: `echo '${packageJson.engines.node}' > ${join(baseDir, '.node-version')}`,
       },
       src: {
         default: {
@@ -98,12 +100,12 @@ module.exports = {
       },
       default: {
         description: 'Run tests coverage',
-        script: `jest ${jestOpts.all}--coverage -c jest.config.js`,
+        script: `jest ${jestOpts.all}--coverage -c jest.config.ts`,
       },
       e2e: {
         default: {
           description: 'Run e2e tests coverage',
-          script: `jest ${jestOpts.e2e}--coverage -c src/test/e2e/jest.config.js`,
+          script: `jest ${jestOpts.e2e}--coverage -c src/test/e2e/jest.config.ts`,
         },
         open: {
           description: 'Open tests e2e coverage report',
@@ -113,7 +115,7 @@ module.exports = {
       integration: {
         default: {
           description: 'Run integration tests coverage',
-          script: `jest ${jestOpts.integration}--coverage -c src/test/integration/jest.config.js`,
+          script: `jest ${jestOpts.integration}--coverage -c src/test/integration/jest.config.ts`,
         },
         open: {
           description: 'Open tests integration coverage report',
@@ -125,7 +127,7 @@ module.exports = {
             'jest',
             '--coverage',
             '--watchAll',
-            `${jestOpts.integration}-c src/test/integration/jest.config.js`,
+            `${jestOpts.integration}-c src/test/integration/jest.config.ts`,
           ].join(' '),
         },
       },
@@ -136,7 +138,7 @@ module.exports = {
       unit: {
         default: {
           description: 'Run unit tests coverage',
-          script: `jest ${jestOpts.unit}--coverage -c src/test/unit/jest.config.js`,
+          script: `jest ${jestOpts.unit}--coverage -c src/test/unit/jest.config.ts`,
         },
         open: {
           description: 'Open tests unit coverage report',
@@ -148,7 +150,7 @@ module.exports = {
             'jest',
             '--coverage',
             '--watchAll',
-            `${jestOpts.unit}-c src/test/unit/jest.config.js`,
+            `${jestOpts.unit}-c src/test/unit/jest.config.ts`,
           ].join(' '),
         },
       },
@@ -175,7 +177,7 @@ module.exports = {
       },
       development: {
         description: 'Start the web application in development mode',
-        script: `NODE_ENV=development ts-node ${join(baseDir, 'src/main/index')}`,
+        script: `NODE_ENV=development tsx ${join(baseDir, 'src/main/index')}`,
       },
       production: {
         description: 'Start the web application in production mode',
@@ -224,53 +226,53 @@ module.exports = {
       },
       default: {
         description: 'Run tests',
-        script: `jest ${jestOpts.all}-c jest.config.js`,
+        script: `jest ${jestOpts.all}-c jest.config.ts`,
       },
       e2e: {
         default: {
           description: 'Run e2e tests',
-          script: `jest ${jestOpts.e2e}-c src/test/e2e/jest.config.js`,
+          script: `jest ${jestOpts.e2e}-c src/test/e2e/jest.config.ts`,
         },
       },
       integration: {
         default: {
           description: 'Run integration tests',
-          script: `jest ${jestOpts.integration}-c src/test/integration/jest.config.js`,
+          script: `jest ${jestOpts.integration}-c src/test/integration/jest.config.ts`,
         },
         update: {
           description: 'Run integration tests updating snapshots',
-          script: `jest ${jestOpts.integration}-u -c src/test/integration/jest.config.js`,
+          script: `jest ${jestOpts.integration}-u -c src/test/integration/jest.config.ts`,
         },
         watch: {
           description: 'Run integration tests watch',
-          script: `jest ${jestOpts.integration}--watchAll -c src/test/integration/jest.config.js`,
+          script: `jest ${jestOpts.integration}--watchAll -c src/test/integration/jest.config.ts`,
         },
       },
       unit: {
         default: {
           description: 'Run unit tests',
-          script: `jest ${jestOpts.unit}-c src/test/unit/jest.config.js`,
+          script: `jest ${jestOpts.unit}-c src/test/unit/jest.config.ts`,
         },
         update: {
           description: 'Run unit tests updating snapshots',
-          script: `jest ${jestOpts.unit}-u -c src/test/unit/jest.config.js`,
+          script: `jest ${jestOpts.unit}-u -c src/test/unit/jest.config.ts`,
         },
         staged: {
           description: 'Run unit tests for staged files',
-          script: `jest ${jestOpts.unit}-o -c src/test/unit/jest.config.js`,
+          script: `jest ${jestOpts.unit}-o -c src/test/unit/jest.config.ts`,
         },
         watch: {
           description: 'Run unit tests watch',
-          script: `jest ${jestOpts.unit}--watchAll -c src/test/unit/jest.config.js`,
+          script: `jest ${jestOpts.unit}--watchAll -c src/test/unit/jest.config.ts`,
         },
       },
       update: {
         description: 'Run tests updating snapshots',
-        script: `jest ${jestOpts.all}-u -c jest.config.js`,
+        script: `jest ${jestOpts.all}-u -c jest.config.ts`,
       },
       watch: {
         description: 'Run tests watch',
-        script: `jest ${jestOpts.all}--watchAll -c src/test/default/jest.config.js`,
+        script: `jest ${jestOpts.all}--watchAll -c src/test/default/jest.config.ts`,
       },
     },
     validate: {

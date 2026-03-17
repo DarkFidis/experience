@@ -9,7 +9,7 @@ describe('http error unit tests', () => {
     ;({ CustomError } = require('../../../main/errors/custom-error'))
     ;({ HttpError } = require('../../../main/errors/http-error'))
   })
-  test('should return a HttpError instance', () => {
+  it('should return a HttpError instance', () => {
     // Given
     const code: ErrorCode = ErrorCode.INTERNAL
     const statusCode = 599

@@ -1,18 +1,15 @@
-import {
-  json as jsonBodyParserFactory,
-  raw as rawBodyParserFactory,
-  urlencoded as urlencodedBodyParserFactory,
-} from 'body-parser'
-import * as cookieParserFactory from 'cookie-parser'
-import * as corsFactory from 'cors'
+import cookieParserFactory from 'cookie-parser'
+import corsFactory from 'cors'
+import express from 'express'
 
 import { helloWorldMw } from './middlewares/hello-world'
 import { RegisterApp } from './types/web-server'
 import { toExpressMw } from './utils/helper'
+import { maxRequestSize } from './config'
 
-const jsonBodyParserMw = jsonBodyParserFactory()
-const urlencodedBodyParserMw = urlencodedBodyParserFactory({ extended: false })
-const rawBodyParserMw = rawBodyParserFactory({ limit: '10mb', type: '*/*' })
+const jsonBodyParserMw = express.json()
+const urlencodedBodyParserMw = express.urlencoded()
+const rawBodyParserMw = express.raw({ limit: `${maxRequestSize}kB`, type: '*/*' })
 const cookieParserMw = cookieParserFactory()
 const corsMw = corsFactory()
 

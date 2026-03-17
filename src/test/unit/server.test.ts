@@ -18,7 +18,7 @@ describe('server unit tests', () => {
   afterAll(() => {
     jest.restoreAllMocks()
   })
-  test('should create and initialize server', () => {
+  it('should create and initialize server', () => {
     // Given
     const webServer = {
       init: jest.fn(),

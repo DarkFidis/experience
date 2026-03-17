@@ -15,7 +15,7 @@ describe('index unit tests', () => {
     processExitSpy.mockRestore()
     jest.resetModules()
   })
-  test('should import and execute main function given 0 worker in config', () => {
+  it('should import and execute main function given 0 worker in config', () => {
     // Given
     jest.doMock('../../main/config', () => ({
       ...testConfig,
@@ -24,15 +24,15 @@ describe('index unit tests', () => {
     jest.doMock('../../main/master')
     const runMaster = require('../../main/master').run
     jest.doMock('../../main/worker')
-    const runWorker: jest.MockedFunction<Workerable['run']> = require('../../main/worker').run
-    when(runWorker).calledWith().mockResolvedValue()
+    const worker: jest.Mocked<Workerable> = require('../../main/worker').worker
+    when(worker.run).calledWith().mockResolvedValue()
     // When
     require('../../main/index')
     // Then
-    expect(runWorker).toHaveBeenCalledWith()
+    expect(worker.run).toHaveBeenCalledWith()
     expect(runMaster).not.toHaveBeenCalled()
   })
-  test('should exit 1 given runWorker throw an error', async () => {
+  it('should exit 1 given runWorker throw an error', async () => {
     // Given
     jest.doMock('../../main/config', () => ({
       ...testConfig,
@@ -41,20 +41,20 @@ describe('index unit tests', () => {
     jest.doMock('../../main/master')
     const runMaster = require('../../main/master').run
     jest.doMock('../../main/worker')
-    const runWorker: jest.MockedFunction<Workerable['run']> = require('../../main/worker').run
+    const worker: jest.Mocked<Workerable> = require('../../main/worker').worker
     const error = new Error('oops')
-    when(runWorker).calledWith().mockRejectedValue(error)
+    when(worker.run).calledWith().mockRejectedValue(error)
     // When
     require('../../main/index')
     // Then
-    expect(runWorker).toHaveBeenCalledWith()
+    expect(worker.run).toHaveBeenCalledWith()
     expect(runMaster).not.toHaveBeenCalled()
     await fromCallback<void>((cb) => {
       process.nextTick(cb)
     })
     expect(processExitSpy).toHaveBeenCalledWith(1)
   })
-  test('should import and execute main cluster function', () => {
+  it('should import and execute main cluster function', () => {
     // Given
     jest.doMock('../../main/config', () => ({
       ...testConfig,
@@ -63,11 +63,11 @@ describe('index unit tests', () => {
     jest.doMock('../../main/master')
     const runMaster = require('../../main/master').run
     jest.doMock('../../main/worker')
-    const runWorker = require('../../main/worker').run
+    const worker = require('../../main/worker').worker
     // When
     require('../../main/index')
     // Then
     expect(runMaster).toHaveBeenCalledWith()
-    expect(runWorker).not.toHaveBeenCalled()
+    expect(worker.run).not.toHaveBeenCalled()
   })
 })

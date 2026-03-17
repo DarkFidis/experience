@@ -9,7 +9,7 @@ describe('Im a teapot error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ TeapotError } = require('../../../main/errors/im-a-teapot.error'))
   })
-  test('should return a TeapotError instance', () => {
+  it('should return a TeapotError instance', () => {
     // When
     const error = new TeapotError()
     // Then
@@ -21,7 +21,7 @@ describe('Im a teapot error unit tests', () => {
       undefined,
     )
   })
-  test('should return a TeapotError instance given message and orig', () => {
+  it('should return a TeapotError instance given message and orig', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')

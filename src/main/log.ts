@@ -1,8 +1,8 @@
 import { Logger } from 'winston'
 
 import { log as logConfig } from './config'
-import { getLogger } from './utils/logger'
+import { createAppLogger } from './utils/logger'
 
-const log: Logger = getLogger(logConfig.name)
+const log: Logger = createAppLogger({ appName: logConfig.name })
 
 export { log }

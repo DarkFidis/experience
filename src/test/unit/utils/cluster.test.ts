@@ -11,7 +11,7 @@ describe('cluster unit tests', () => {
       Worker: jest.Mock
       fork: jest.Mock
       on: jest.Mock
-      isMaster: boolean
+      isPrimary: boolean
       setupMaster: jest.Mock
       workers: unknown
     }
@@ -20,7 +20,7 @@ describe('cluster unit tests', () => {
     let cpus: jest.Mock
     beforeAll(() => {
       jest.doMock('mkdirp')
-      mkdirp = require('mkdirp')
+      ;({ mkdirp } = require('mkdirp'))
       jest.doMock('cluster')
       nodeCluster = require('cluster')
       jest.doMock('../../../main/log')
@@ -31,7 +31,7 @@ describe('cluster unit tests', () => {
       ;({ openSync } = require('fs'))
       cpus.mockReturnValue({ length: cpusLength })
     })
-    test('should return Cluster class', () => {
+    it('should return Cluster class', () => {
       // When
       const Cluster = require('../../../main/utils/cluster').Cluster
       // Then
@@ -49,7 +49,7 @@ describe('cluster unit tests', () => {
         worker.process = { pid: 'mypid' }
         nodeCluster.fork.mockReturnValue(worker)
       })
-      test('should return a cluster instance', () => {
+      it('should return a cluster instance', () => {
         expect(cluster).toHaveProperty('_log', log)
       })
       describe('clusterize', () => {
@@ -68,9 +68,9 @@ describe('cluster unit tests', () => {
           jest.useRealTimers()
           spyLaunchWorker.mockRestore()
         })
-        test('should execute master', () => {
+        it('should execute master', () => {
           // Given
-          nodeCluster.isMaster = true
+          nodeCluster.isPrimary = true
           const fn = jest.fn()
           const clusterConfig: ClusterConfig = {}
           nodeCluster.on.mockImplementation((event, listener) => {
@@ -99,9 +99,9 @@ describe('cluster unit tests', () => {
           })
           expect(fn).not.toHaveBeenCalled()
         })
-        test('should execute master and exit with code 0', () => {
+        it('should execute master and exit with code 0', () => {
           // Given
-          nodeCluster.isMaster = true
+          nodeCluster.isPrimary = true
           const fn = jest.fn()
           const clusterConfig: ClusterConfig = {}
           nodeCluster.on.mockImplementation((event, listener) => {
@@ -130,10 +130,10 @@ describe('cluster unit tests', () => {
           })
           expect(fn).not.toHaveBeenCalled()
         })
-        test('should execute master with 3 workers', () => {
+        it('should execute master with 3 workers', () => {
           // Given
           const workers = 3
-          nodeCluster.isMaster = true
+          nodeCluster.isPrimary = true
           const fn = jest.fn()
           const clusterConfig: ClusterConfig = { workers }
           // When
@@ -145,9 +145,9 @@ describe('cluster unit tests', () => {
             expect(spyLaunchWorker).toHaveBeenNthCalledWith(index + 1, workers)
           })
         })
-        test('should execute master with stdout log files', () => {
+        it('should execute master with stdout log files', () => {
           // Given
-          nodeCluster.isMaster = true
+          nodeCluster.isPrimary = true
           const fn = jest.fn()
           const clusterConfig: ClusterConfig = {
             stdoutFile: 'my stdout file',
@@ -161,9 +161,9 @@ describe('cluster unit tests', () => {
             stdio: ['pipe', undefined, 'pipe', 'ipc'],
           })
         })
-        test('should execute master with stderr log files', () => {
+        it('should execute master with stderr log files', () => {
           // Given
-          nodeCluster.isMaster = true
+          nodeCluster.isPrimary = true
           const fn = jest.fn()
           const clusterConfig: ClusterConfig = {
             stderrFile: 'my stderr file',
@@ -177,9 +177,9 @@ describe('cluster unit tests', () => {
             stdio: ['pipe', 'pipe', undefined, 'ipc'],
           })
         })
-        test('should execute worker function', () => {
+        it('should execute worker function', () => {
           // Given
-          nodeCluster.isMaster = false
+          nodeCluster.isPrimary = false
           const fn = jest.fn().mockReturnValue(Promise.resolve())
           const clusterConfig: ClusterConfig = {}
           // When
@@ -190,7 +190,7 @@ describe('cluster unit tests', () => {
         })
       })
       describe('launchWorker', () => {
-        test('should launch a new worker and handle shutdown message', () => {
+        it('should launch a new worker and handle shutdown message', () => {
           // Given
           nodeCluster.workers = {
             a: 'a',
@@ -210,6 +210,7 @@ describe('cluster unit tests', () => {
           launchWorkerSpy = jest.spyOn(cluster, 'launchWorker').mockImplementation()
           shutdownWorkerSpy = jest.spyOn(cluster, 'shutdownWorker').mockImplementation(() => true)
           jest.useFakeTimers()
+          jest.spyOn(global, 'setTimeout')
         })
         afterAll(() => {
           jest.clearAllTimers()
@@ -219,7 +220,7 @@ describe('cluster unit tests', () => {
           launchWorkerSpy.mockRestore()
           shutdownWorkerSpy.mockRestore()
         })
-        test('should reload workers', () => {
+        it('should reload workers', () => {
           // Given
           nodeCluster.workers = {
             a: { id: 1 },
@@ -238,11 +239,21 @@ describe('cluster unit tests', () => {
           expect(shutdownWorkerSpy).toHaveBeenCalledWith(1)
           expect(shutdownWorkerSpy).toHaveBeenCalledWith(2)
         })
-        test('should ignore falsy worker', () => {
+        it('should ignore falsy worker', () => {
           // Given
           nodeCluster.workers = {
             c: undefined,
           }
+          // When
+          cluster.reload()
+          // Then
+          expect(launchWorkerSpy).not.toHaveBeenCalled()
+          expect(setTimeout).not.toHaveBeenCalled()
+          expect(shutdownWorkerSpy).not.toHaveBeenCalled()
+        })
+        it('should do nothing given no workers', () => {
+          // Given
+          nodeCluster.workers = undefined
           // When
           cluster.reload()
           // Then
@@ -256,6 +267,7 @@ describe('cluster unit tests', () => {
         beforeAll(() => {
           shutdownWorkerSpy = jest.spyOn(cluster, 'shutdownWorker').mockImplementation()
           jest.useFakeTimers()
+          jest.spyOn(global, 'setTimeout')
         })
         afterEach(() => {
           jest.clearAllTimers()
@@ -264,7 +276,7 @@ describe('cluster unit tests', () => {
           jest.useRealTimers()
           shutdownWorkerSpy.mockRestore()
         })
-        test('should shutdown all workers', () => {
+        it('should shutdown all workers', () => {
           // Given
           nodeCluster.workers = {
             1: { id: 1 },
@@ -281,7 +293,17 @@ describe('cluster unit tests', () => {
           expect(shutdownWorkerSpy).toHaveBeenCalledWith(1)
           expect(shutdownWorkerSpy).toHaveBeenCalledWith(2)
         })
-        test('should ignore falsy worker', () => {
+        it('should do nothing if no workers', () => {
+          // Given
+          nodeCluster.workers = undefined
+          // When
+          cluster.shutdown()
+          // Then
+          expect(setTimeout).not.toHaveBeenCalled()
+          jest.runAllTimers()
+          expect(shutdownWorkerSpy).not.toHaveBeenCalled()
+        })
+        it('should ignore falsy worker', () => {
           // Given
           nodeCluster.workers = {
             1: { id: 1 },
@@ -298,7 +320,7 @@ describe('cluster unit tests', () => {
         })
       })
       describe('shutdownWorker', () => {
-        test('should shutdown worker given worker id', () => {
+        it('should shutdown worker given worker id', () => {
           // Given
           nodeCluster.workers = { 1: worker }
           const workerId = 1
@@ -308,9 +330,19 @@ describe('cluster unit tests', () => {
           expect(result).toBe(true)
           expect(worker.send).toHaveBeenCalledWith('shutdown')
         })
-        test('should ignore and return false given bad worker id', () => {
+        it('should ignore and return false given bad worker id', () => {
           // Given
           nodeCluster.workers = { 1: worker }
+          const workerId = 2
+          // When
+          const result = cluster.shutdownWorker(workerId)
+          // Then
+          expect(result).toBe(false)
+          expect(worker.send).not.toHaveBeenCalled()
+        })
+        it('should ignore and return false given no workers', () => {
+          // Given
+          nodeCluster.workers = undefined
           const workerId = 2
           // When
           const result = cluster.shutdownWorker(workerId)

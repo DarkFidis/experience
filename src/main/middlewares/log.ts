@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express'
-import * as onFinished from 'on-finished'
+import onFinished from 'on-finished'
 import { Logger } from 'winston'
 
 import { LogMwFactory } from '../types/middlewares'

@@ -16,7 +16,7 @@ describe('format error middleware unit test', () => {
   let next: jest.Mock
 
   beforeAll(() => {
-    // eslint-disable-next-line @typescript-eslint/no-extra-semi
+    // eslint-disable-next-line no-extra-semi
     ;({ errorMw } = require('../../../main/middlewares/error'))
     req = new Request()
     res = new Response()
@@ -31,7 +31,7 @@ describe('format error middleware unit test', () => {
   afterAll(() => {
     jest.restoreAllMocks()
   })
-  test('should not respond if response are already sent', () => {
+  it('should not respond if response are already sent', () => {
     // Given
     res.setHeadersSent(true)
     const error: RichError = new Error('Oops')
@@ -41,7 +41,7 @@ describe('format error middleware unit test', () => {
     expect(res.status).not.toHaveBeenCalled()
     expect(res.json).not.toHaveBeenCalled()
   })
-  test('should respond an error with a code', () => {
+  it('should respond an error with a code', () => {
     // Given
     const error: RichError = new Error('Oops')
     error.code = ErrorCode.NOT_FOUND
@@ -51,7 +51,7 @@ describe('format error middleware unit test', () => {
     expect(res.status).toHaveBeenCalledWith(500)
     expect(res.json).toHaveBeenCalledWith({ code: ErrorCode.NOT_FOUND, message: error.message })
   })
-  test('should respond an error with a status code', () => {
+  it('should respond an error with a status code', () => {
     // Given
     const error: RichError = new Error('Oops')
     const statusCode = 404
@@ -65,7 +65,7 @@ describe('format error middleware unit test', () => {
       message: error.message,
     })
   })
-  test('should respond an error with an extra', () => {
+  it('should respond an error with an extra', () => {
     // Given
     const error: RichError = new Error('Oops')
     const extra = { foo: 'bar' }
@@ -80,7 +80,7 @@ describe('format error middleware unit test', () => {
       ...extra,
     })
   })
-  test('should respond an error without message', () => {
+  it('should respond an error without message', () => {
     // Given
     const error: RichError = new Error()
     // When
@@ -92,7 +92,7 @@ describe('format error middleware unit test', () => {
       message: 'Service unavailable',
     })
   })
-  test('should respond an error with an orig', () => {
+  it('should respond an error with an orig', () => {
     // Given
     const error: RichError = new Error('oops')
     error.orig = new Error('original error')
@@ -106,7 +106,7 @@ describe('format error middleware unit test', () => {
       message: error.message,
     })
   })
-  test('should respond an error with details given an origin error provides multiple errors', () => {
+  it('should respond an error with details given an origin error provides multiple errors', () => {
     // Given
     const error: RichError = new Error('oops')
     error.orig = new Error('original error')

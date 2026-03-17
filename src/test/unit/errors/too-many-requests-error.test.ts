@@ -9,7 +9,7 @@ describe('too many requests error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ TooManyRequestsError } = require('../../../main/errors/too-many-requests-error'))
   })
-  test('should return a TooManyRequestsError instance', () => {
+  it('should return a TooManyRequestsError instance', () => {
     // Given
     const quotaCount = 3
     const quotaTime = 60
@@ -25,7 +25,7 @@ describe('too many requests error unit tests', () => {
       undefined,
     )
   })
-  test('should return a TooManyRequestsError instance given message and orig', () => {
+  it('should return a TooManyRequestsError instance given message and orig', () => {
     // Given
     const quotaCount = 3
     const quotaTime = 60

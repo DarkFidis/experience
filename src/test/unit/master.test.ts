@@ -1,11 +1,12 @@
 import { Logger } from 'winston'
 
 import { cluster as clusterConfig } from '../../main/config'
+import { Workerable } from '../../main/types/worker'
 
 describe('master unit tests', () => {
   let Cluster: jest.Mock
   let log: jest.Mocked<Logger>
-  let runWorker: jest.Mock
+  let worker: jest.Mocked<Workerable>
   let run: jest.Mock
   let spyClusterConstructor: jest.SpyInstance
   let processOnMock: jest.SpyInstance
@@ -16,7 +17,7 @@ describe('master unit tests', () => {
     ;({ log } = require('../../main/log'))
     jest.doMock('../../main/services/web-server')
     jest.doMock('../../main/worker')
-    ;({ run: runWorker } = require('../../main/worker'))
+    ;({ worker } = require('../../main/worker'))
     ;({ run } = require('../../main/master'))
     spyClusterConstructor = jest.spyOn(Cluster.prototype, 'constructor').mockImplementation()
     processOnMock = jest.spyOn(process, 'on').mockImplementation()
@@ -25,7 +26,7 @@ describe('master unit tests', () => {
     processOnMock.mockRestore()
     spyClusterConstructor.mockRestore()
   })
-  test('should run the cluster', () => {
+  it('should run the cluster', () => {
     // Given
     const cluster = new Cluster()
     processOnMock.mockImplementation((__, listener) => {
@@ -37,6 +38,6 @@ describe('master unit tests', () => {
     run()
     // Then
     expect(spyClusterConstructor).toHaveBeenCalledWith(log)
-    expect(cluster.clusterize).toHaveBeenCalledWith(runWorker, clusterConfig)
+    expect(cluster.clusterize).toHaveBeenCalledWith(worker.run, clusterConfig)
   })
 })

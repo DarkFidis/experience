@@ -12,7 +12,7 @@ describe('log unit tests', () => {
   afterAll(() => {
     jest.restoreAllMocks()
   })
-  test('should create and initialize log', () => {
+  it('should create and initialize log', () => {
     // Given
     const log = {
       init: jest.fn(),

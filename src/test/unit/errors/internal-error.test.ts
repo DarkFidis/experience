@@ -9,7 +9,7 @@ describe('internal error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ InternalError } = require('../../../main/errors/internal-error'))
   })
-  test('should return a InternalError instance', () => {
+  it('should return a InternalError instance', () => {
     // When
     const error = new InternalError()
     // Then
@@ -21,7 +21,7 @@ describe('internal error unit tests', () => {
       undefined,
     )
   })
-  test('should return a InternalError instance given message and orig', () => {
+  it('should return a InternalError instance given message and orig', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')

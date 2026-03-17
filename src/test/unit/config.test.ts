@@ -1,8 +1,8 @@
-import { IConfig } from 'config'
+import { Config } from 'config'
 import { when } from 'jest-when'
 
 describe('Config file unit tests', () => {
-  let nodeConfig: jest.Mocked<IConfig>
+  let nodeConfig: jest.Mocked<Config>
   beforeAll(() => {
     jest.doMock('config')
     nodeConfig = require('config')

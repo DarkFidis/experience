@@ -1,13 +1,13 @@
 import { log } from '../../../main/log'
-import * as worker from '../../../main/worker'
+import { worker } from '../../../main/worker'
 import { E2eServer } from '../../types/e2e-utils'
-import * as clientHelper from './client-helper'
+import { clientHelper } from './client-helper'
 
 export const e2eServer: E2eServer = {
   start: async () => {
     e2eServer.processExitMock = jest.spyOn(process, 'exit').mockImplementation()
     await worker.run()
-    clientHelper.init()
+    await clientHelper.init()
     log.debug('using base URL :', clientHelper.baseUrl)
   },
   stop: async () => {

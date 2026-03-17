@@ -20,7 +20,7 @@ describe('init base unit tests', () => {
         super('my-init-base', log, MyInitBase.defaultConfig)
       }
     }
-    test('should provide config property initialized with defaults', () => {
+    it('should provide config property initialized with defaults', () => {
       // Given
       const initBase = new MyInitBase()
       // Then

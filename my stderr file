@@ -1,0 +1,2146 @@
+FAIL experience src/test/unit/services/web-server.test.ts
+  ● web server unit tests › WebServer › instance › run › should create a http server listening on given port
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:215:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a https server listening on given port
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:258:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a https server listening on given port with given agent options
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:308:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a server listening on given port given a base url in config
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:348:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a server without url given no server address
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: InternalError
+    Received constructor: TypeError
+
+      409 |           } catch (err) {
+      410 |             // Then
+    > 411 |             expect(err).toBeInstanceOf(InternalError)
+          |                         ^
+      412 |             expect(InternalError).toHaveBeenNthCalledWith(1, 'server address is undefined')
+      413 |             expect(createHttpServer).toHaveBeenNthCalledWith(1, webServer.app)
+      414 |             expect(mockHttpServer.listen).toHaveBeenCalledWith(
+
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:411:25)
+
+  ● web server unit tests › WebServer › instance › run › should create a server listening on given unix socket path
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at async Object.<anonymous> (src/test/unit/services/web-server.test.ts:435:26)
+
+  ● web server unit tests › WebServer › instance › run › should run given a new unix socket
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:463:42)
+
+  ● web server unit tests › WebServer › instance › registerMw › should register middlewares given registerAppMw is defined
+
+    Property `registerApp` does not exist in the provided object
+
+      513 |         it('should register middlewares given registerAppMw is defined', () => {
+      514 |           // Given
+    > 515 |           jest.spyOn(webServer, 'registerApp').mockImplementation()
+          |                ^
+      516 |           const errorExpressMw = jest.fn()
+      517 |           when(toExpressErrorMw).calledWith(errorMw).mockReturnValue(errorExpressMw)
+      518 |           // When
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:515:16)
+
+FAIL experience src/test/unit/worker.test.ts
+  ● worker unit tests › system monitor enabled › handleSignal › should stop and exit with code 1
+
+    Property `shutdown` does not exist in the provided object
+
+      39 |       let shutdownMock: jest.SpyInstance
+      40 |       beforeAll(() => {
+    > 41 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+         |                             ^
+      42 |       })
+      43 |       afterAll(() => {
+      44 |         shutdownMock.mockRestore()
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:41:29)
+
+  ● worker unit tests › system monitor enabled › run › should start app server
+
+    Property `handleSignal` does not exist in the provided object
+
+      57 |       let shutdownMock: jest.SpyInstance
+      58 |       beforeAll(() => {
+    > 59 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+         |                                ^
+      60 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      61 |       })
+      62 |       afterAll(() => {
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:59:32)
+
+  ● worker unit tests › system monitor enabled › run › should start app server given log level is debug
+
+    Property `handleSignal` does not exist in the provided object
+
+      57 |       let shutdownMock: jest.SpyInstance
+      58 |       beforeAll(() => {
+    > 59 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+         |                                ^
+      60 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      61 |       })
+      62 |       afterAll(() => {
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:59:32)
+
+  ● worker unit tests › system monitor enabled › run › should shutdown given shutdown message is received
+
+    Property `handleSignal` does not exist in the provided object
+
+      57 |       let shutdownMock: jest.SpyInstance
+      58 |       beforeAll(() => {
+    > 59 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+         |                                ^
+      60 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      61 |       })
+      62 |       afterAll(() => {
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:59:32)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 0
+
+    TypeError: worker.shutdown is not a function
+
+      102 |       it('should shutdown and exit with code 0', async () => {
+      103 |         // When
+    > 104 |         await worker.shutdown(0)
+          |                      ^
+      105 |         // Then
+      106 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      107 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 0)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:104:22)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 0 given post process pendings
+
+    TypeError: worker.shutdown is not a function
+
+      110 |         // Given
+      111 |         // When
+    > 112 |         await worker.shutdown(0)
+          |                      ^
+      113 |         // Then
+      114 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      115 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 0)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:112:22)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 1
+
+    TypeError: worker.shutdown is not a function
+
+      117 |       it('should shutdown and exit with code 1', async () => {
+      118 |         // When
+    > 119 |         await worker.shutdown()
+          |                      ^
+      120 |         // Then
+      121 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      122 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 1)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:119:22)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 1 given web server stop failed
+
+    TypeError: worker.shutdown is not a function
+
+      127 |         webServer.stop.mockRejectedValue(error)
+      128 |         // When
+    > 129 |         await worker.shutdown(0)
+          |                      ^
+      130 |         // Then
+      131 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      132 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 1)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:129:22)
+
+  ● worker unit tests › system monitor disabled › run › should ignore system monitor given it is disabled
+
+    Property `handleSignal` does not exist in the provided object
+
+      150 |       let shutdownMock: jest.SpyInstance
+      151 |       beforeAll(() => {
+    > 152 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+          |                                ^
+      153 |         processOnMock = jest.spyOn(process, 'on').mockImplementation()
+      154 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      155 |       })
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:152:32)
+
+  ● worker unit tests › system monitor disabled › shutdown › should ignore system monitor given it is disabled
+
+    TypeError: worker.shutdown is not a function
+
+      172 |       it('should ignore system monitor given it is disabled', async () => {
+      173 |         // When
+    > 174 |         await worker.shutdown()
+          |                      ^
+      175 |         // Then
+      176 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      177 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 1)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:174:22)
+
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'mockRestore')
+
+      42 |       })
+      43 |       afterAll(() => {
+    > 44 |         shutdownMock.mockRestore()
+         |                      ^
+      45 |       })
+      46 |       it('should stop and exit with code 1', async () => {
+      47 |         // Given
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:44:22)
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'mockRestore')
+
+      61 |       })
+      62 |       afterAll(() => {
+    > 63 |         shutdownMock.mockRestore()
+         |                      ^
+      64 |         handleSignalSpy.mockRestore()
+      65 |       })
+      66 |       it('should start app server', async () => {
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:63:22)
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'mockRestore')
+
+      155 |       })
+      156 |       afterAll(() => {
+    > 157 |         shutdownMock.mockRestore()
+          |                      ^
+      158 |         processOnMock.mockRestore()
+      159 |         handleSignalSpy.mockRestore()
+      160 |       })
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:157:22)
+
+FAIL experience src/test/unit/utils/cluster.test.ts
+  ● cluster unit tests › Cluster › should return Cluster class
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: called with 0 arguments
+
+    Number of calls: 0
+
+      37 |       // Then
+      38 |       expect(Cluster).toBeTruthy()
+    > 39 |       expect(cpus).toHaveBeenCalledWith()
+         |                    ^
+      40 |     })
+      41 |     describe('instance', () => {
+      42 |       let Cluster
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:39:20)
+
+  ● cluster unit tests › Cluster › instance › should return a cluster instance
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master and exit with code 0
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master with 3 workers
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master with stdout log files
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master with stderr log files
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute worker function
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › launchWorker › should launch a new worker and handle shutdown message
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › reload › should reload workers
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › reload › should ignore falsy worker
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdown › should shutdown all workers
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdown › should ignore falsy worker
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdownWorker › should shutdown worker given worker id
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdownWorker › should ignore and return false given bad worker id
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+PASS experience src/test/unit/services/service-base.test.ts
+FAIL experience src/test/unit/utils/logger/index.test.ts
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=undefined and NODE_CONFIG_ENV=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=development
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=test
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=staging
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=preprod
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=production
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=development
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=test
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=production
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=staging
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=preprod
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should use correct format with JSON_LOG=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should use correct format with JSON_LOG=true
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+FAIL experience src/test/unit/utils/helper.test.ts
+  ● helper unit tests › staticImplements › should return a function
+
+    TypeError: helper.staticImplements is not a function
+
+       98 |     it('should return a function', () => {
+       99 |       // When
+    > 100 |       const result = helper.staticImplements()
+          |                             ^
+      101 |       // Then
+      102 |       expect(typeof result).toBe('function')
+      103 |       result(undefined)
+
+      at Object.<anonymous> (src/test/unit/utils/helper.test.ts:100:29)
+
+PASS experience src/test/unit/server.test.ts
+PASS experience src/test/unit/services/init-base.test.ts
+FAIL experience src/test/unit/utils/logger/transformers.test.ts
+  ● tranformers unit tests › addCustomKeys › should add keys according to itaas specs
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/transformers.test.ts'
+
+       9 |     }))
+      10 |     winston = require('winston')
+    > 11 |     ;({ transformers } = require('../../../../main/utils/logger/transformers'))
+         |                          ^
+      12 |   })
+      13 |   describe('addCustomKeys', () => {
+      14 |     it('should add keys according to itaas specs', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/transformers.test.ts:11:26)
+
+  ● tranformers unit tests › keyToUpperCase › should put key to upperCase
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/transformers.test.ts'
+
+       9 |     }))
+      10 |     winston = require('winston')
+    > 11 |     ;({ transformers } = require('../../../../main/utils/logger/transformers'))
+         |                          ^
+      12 |   })
+      13 |   describe('addCustomKeys', () => {
+      14 |     it('should add keys according to itaas specs', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/transformers.test.ts:11:26)
+
+  ● tranformers unit tests › removeKeys › should keys from log event
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/transformers.test.ts'
+
+       9 |     }))
+      10 |     winston = require('winston')
+    > 11 |     ;({ transformers } = require('../../../../main/utils/logger/transformers'))
+         |                          ^
+      12 |   })
+      13 |   describe('addCustomKeys', () => {
+      14 |     it('should add keys according to itaas specs', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/transformers.test.ts:11:26)
+
+FAIL experience src/test/unit/utils/caller.test.ts
+  ● caller unit tests › should return caller source filename and line number
+
+    Cannot find module '../../../main/utils/caller' from 'src/test/unit/utils/caller.test.ts'
+
+       9 |     jest.doMock('stackback')
+      10 |     stackback = require('stackback')
+    > 11 |     ;({ getCaller } = require('../../../main/utils/caller'))
+         |                       ^
+      12 |   })
+      13 |   it('should return caller source filename and line number', () => {
+      14 |     // Given
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/caller.test.ts:11:23)
+
+PASS experience src/test/unit/middlewares/error.test.ts
+PASS experience src/test/unit/router.test.ts
+PASS experience src/test/unit/config.test.ts
+PASS experience src/test/unit/errors/too-many-requests-error.test.ts
+PASS experience src/test/unit/errors/bad-request-error.test.ts
+PASS experience src/test/unit/middlewares/not-found.test.ts
+PASS experience src/test/unit/errors/service-unavailable-error.test.ts
+PASS experience src/test/unit/middlewares/log.test.ts
+PASS experience src/test/unit/errors/forbidden-error.test.ts
+PASS experience src/test/unit/errors/im-a-teapot.error.test.ts
+PASS experience src/test/unit/errors/gateway-timeout-error.test.ts
+PASS experience src/test/unit/errors/unauthorized-error.test.ts
+PASS experience src/test/unit/middlewares/hello-world.test.ts
+PASS experience src/test/unit/errors/not-found-error.test.ts
+PASS experience src/test/unit/errors/custom-error.test.ts
+PASS experience src/test/unit/errors/http-error.test.ts
+PASS experience src/test/unit/errors/internal-error.test.ts
+FAIL experience src/test/unit/index.test.ts
+  ● index unit tests › should import and execute main function given 0 worker in config
+
+    TypeError: Cannot read properties of undefined (reading '_isMockFunction')
+
+      26 |     jest.doMock('../../main/worker')
+      27 |     const runWorker: jest.MockedFunction<Workerable['run']> = require('../../main/worker').run
+    > 28 |     when(runWorker).calledWith().mockResolvedValue()
+         |         ^
+      29 |     // When
+      30 |     require('../../main/index')
+      31 |     // Then
+
+      at when (node_modules/jest-when/src/when.js:184:10)
+      at Object.<anonymous> (src/test/unit/index.test.ts:28:9)
+
+  ● index unit tests › should exit 1 given runWorker throw an error
+
+    TypeError: Cannot read properties of undefined (reading '_isMockFunction')
+
+      44 |     const runWorker: jest.MockedFunction<Workerable['run']> = require('../../main/worker').run
+      45 |     const error = new Error('oops')
+    > 46 |     when(runWorker).calledWith().mockRejectedValue(error)
+         |         ^
+      47 |     // When
+      48 |     require('../../main/index')
+      49 |     // Then
+
+      at when (node_modules/jest-when/src/when.js:184:10)
+      at Object.<anonymous> (src/test/unit/index.test.ts:46:9)
+
+  ● index unit tests › should import and execute main cluster function
+
+    expect(received).not.toHaveBeenCalled()
+
+    Matcher error: received value must be a mock or spy function
+
+    Received has value: undefined
+
+      69 |     // Then
+      70 |     expect(runMaster).toHaveBeenCalledWith()
+    > 71 |     expect(runWorker).not.toHaveBeenCalled()
+         |                           ^
+      72 |   })
+      73 | })
+      74 |
+
+      at Object.<anonymous> (src/test/unit/index.test.ts:71:27)
+
+FAIL experience src/test/unit/master.test.ts
+  ● master unit tests › should run the cluster
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+    - undefined,
+    + [Function run],
+      {"workers": 0},
+
+    Number of calls: 1
+
+      38 |     // Then
+      39 |     expect(spyClusterConstructor).toHaveBeenCalledWith(log)
+    > 40 |     expect(cluster.clusterize).toHaveBeenCalledWith(runWorker, clusterConfig)
+         |                                ^
+      41 |   })
+      42 | })
+      43 |
+
+      at Object.<anonymous> (src/test/unit/master.test.ts:40:32)
+
+FAIL experience src/test/unit/log.test.ts
+  ● log unit tests › should create and initialize log
+
+    TypeError: Cannot read properties of undefined (reading '_isMockFunction')
+
+      18 |       init: jest.fn(),
+      19 |     } as unknown as jest.Mocked<Logger>
+    > 20 |     when(getLogger).calledWith(logConfig.name).mockReturnValue(log)
+         |         ^
+      21 |     // When
+      22 |     const result = require('../../main/log')
+      23 |     // Then
+
+      at when (node_modules/jest-when/src/when.js:184:10)
+      at Object.<anonymous> (src/test/unit/log.test.ts:20:9)
+
+FAIL experience src/test/e2e/hello-world.test.ts (5.095 s)
+  ● Console
+
+    console.log
+      [2026-03-16T16:58:46.437+0100] [[31mwarning[39m] [Express-template] - service web-server is not started : ignore
+
+      at Console.log (node_modules/winston/lib/winston/transports/console.js:87:23)
+
+  ● e2e tests › hello world › should respond to GET /ping
+
+    thrown: "Exceeded timeout of 5000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       6 |
+       7 | describe('e2e tests', () => {
+    >  8 |   beforeAll(() => e2eServer.start())
+         |   ^
+       9 |   afterAll(() => e2eServer.stop())
+      10 |   describe('hello world', () => {
+      11 |     it('should respond to GET /ping', async () => {
+
+      at src/test/e2e/hello-world.test.ts:8:3
+      at Object.<anonymous> (src/test/e2e/hello-world.test.ts:7:1)
+
+
+  ● Test suite failed to run
+
+    bind EADDRINUSE null:5000
+
+      at process.emit.sharedData.processEmitHook.installedValue [as emit] (node_modules/@cspotcode/source-map-support/source-map-support.js:613:40)
+
+FAIL experience src/test/e2e/ping.test.ts (5.073 s)
+  ● Console
+
+    console.log
+      [2026-03-16T16:58:51.521+0100] [[31mwarning[39m] [Express-template] - service web-server is not started : ignore
+
+      at Console.log (node_modules/winston/lib/winston/transports/console.js:87:23)
+
+  ● e2e tests › ping › should respond to GET /ping
+
+    thrown: "Exceeded timeout of 5000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       6 |
+       7 | describe('e2e tests', () => {
+    >  8 |   beforeAll(() => e2eServer.start())
+         |   ^
+       9 |   afterAll(() => e2eServer.stop())
+      10 |   describe('ping', () => {
+      11 |     it('should respond to GET /ping', async () => {
+
+      at src/test/e2e/ping.test.ts:8:3
+      at Object.<anonymous> (src/test/e2e/ping.test.ts:7:1)
+
+
+  ● Test suite failed to run
+
+    bind EADDRINUSE null:5000
+
+      at process.emit.sharedData.processEmitHook.installedValue [as emit] (node_modules/@cspotcode/source-map-support/source-map-support.js:613:40)
+
+Summary of all failing tests
+FAIL src/test/unit/services/web-server.test.ts
+  ● web server unit tests › WebServer › instance › run › should create a http server listening on given port
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:215:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a https server listening on given port
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:258:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a https server listening on given port with given agent options
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:308:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a server listening on given port given a base url in config
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:348:42)
+
+  ● web server unit tests › WebServer › instance › run › should create a server without url given no server address
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: InternalError
+    Received constructor: TypeError
+
+      409 |           } catch (err) {
+      410 |             // Then
+    > 411 |             expect(err).toBeInstanceOf(InternalError)
+          |                         ^
+      412 |             expect(InternalError).toHaveBeenNthCalledWith(1, 'server address is undefined')
+      413 |             expect(createHttpServer).toHaveBeenNthCalledWith(1, webServer.app)
+      414 |             expect(mockHttpServer.listen).toHaveBeenCalledWith(
+
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:411:25)
+
+  ● web server unit tests › WebServer › instance › run › should create a server listening on given unix socket path
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at async Object.<anonymous> (src/test/unit/services/web-server.test.ts:435:26)
+
+  ● web server unit tests › WebServer › instance › run › should run given a new unix socket
+
+    TypeError: Cannot read properties of undefined (reading 'listen')
+
+      112 |
+      113 |     await fromCallback<void>((cb) => {
+    > 114 |       this._server.listen(listenOpts, () => {
+          |                    ^
+      115 |         cb(undefined)
+      116 |       })
+      117 |     })
+
+      at fn (src/main/services/web-server.ts:114:20)
+      at src/main/utils/helper.ts:31:5
+      at fromCallback (src/main/utils/helper.ts:30:3)
+      at WebServer.run (src/main/services/web-server.ts:113:23)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:463:42)
+
+  ● web server unit tests › WebServer › instance › registerMw › should register middlewares given registerAppMw is defined
+
+    Property `registerApp` does not exist in the provided object
+
+      513 |         it('should register middlewares given registerAppMw is defined', () => {
+      514 |           // Given
+    > 515 |           jest.spyOn(webServer, 'registerApp').mockImplementation()
+          |                ^
+      516 |           const errorExpressMw = jest.fn()
+      517 |           when(toExpressErrorMw).calledWith(errorMw).mockReturnValue(errorExpressMw)
+      518 |           // When
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/services/web-server.test.ts:515:16)
+
+FAIL src/test/unit/worker.test.ts
+  ● worker unit tests › system monitor enabled › handleSignal › should stop and exit with code 1
+
+    Property `shutdown` does not exist in the provided object
+
+      39 |       let shutdownMock: jest.SpyInstance
+      40 |       beforeAll(() => {
+    > 41 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+         |                             ^
+      42 |       })
+      43 |       afterAll(() => {
+      44 |         shutdownMock.mockRestore()
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:41:29)
+
+  ● worker unit tests › system monitor enabled › run › should start app server
+
+    Property `handleSignal` does not exist in the provided object
+
+      57 |       let shutdownMock: jest.SpyInstance
+      58 |       beforeAll(() => {
+    > 59 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+         |                                ^
+      60 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      61 |       })
+      62 |       afterAll(() => {
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:59:32)
+
+  ● worker unit tests › system monitor enabled › run › should start app server given log level is debug
+
+    Property `handleSignal` does not exist in the provided object
+
+      57 |       let shutdownMock: jest.SpyInstance
+      58 |       beforeAll(() => {
+    > 59 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+         |                                ^
+      60 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      61 |       })
+      62 |       afterAll(() => {
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:59:32)
+
+  ● worker unit tests › system monitor enabled › run › should shutdown given shutdown message is received
+
+    Property `handleSignal` does not exist in the provided object
+
+      57 |       let shutdownMock: jest.SpyInstance
+      58 |       beforeAll(() => {
+    > 59 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+         |                                ^
+      60 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      61 |       })
+      62 |       afterAll(() => {
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:59:32)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 0
+
+    TypeError: worker.shutdown is not a function
+
+      102 |       it('should shutdown and exit with code 0', async () => {
+      103 |         // When
+    > 104 |         await worker.shutdown(0)
+          |                      ^
+      105 |         // Then
+      106 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      107 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 0)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:104:22)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 0 given post process pendings
+
+    TypeError: worker.shutdown is not a function
+
+      110 |         // Given
+      111 |         // When
+    > 112 |         await worker.shutdown(0)
+          |                      ^
+      113 |         // Then
+      114 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      115 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 0)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:112:22)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 1
+
+    TypeError: worker.shutdown is not a function
+
+      117 |       it('should shutdown and exit with code 1', async () => {
+      118 |         // When
+    > 119 |         await worker.shutdown()
+          |                      ^
+      120 |         // Then
+      121 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      122 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 1)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:119:22)
+
+  ● worker unit tests › system monitor enabled › shutdown › should shutdown and exit with code 1 given web server stop failed
+
+    TypeError: worker.shutdown is not a function
+
+      127 |         webServer.stop.mockRejectedValue(error)
+      128 |         // When
+    > 129 |         await worker.shutdown(0)
+          |                      ^
+      130 |         // Then
+      131 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      132 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 1)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:129:22)
+
+  ● worker unit tests › system monitor disabled › run › should ignore system monitor given it is disabled
+
+    Property `handleSignal` does not exist in the provided object
+
+      150 |       let shutdownMock: jest.SpyInstance
+      151 |       beforeAll(() => {
+    > 152 |         handleSignalSpy = jest.spyOn(worker, 'handleSignal').mockImplementation()
+          |                                ^
+      153 |         processOnMock = jest.spyOn(process, 'on').mockImplementation()
+      154 |         shutdownMock = jest.spyOn(worker, 'shutdown').mockImplementation(() => Promise.resolve())
+      155 |       })
+
+      at ModuleMocker.spyOn (node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/test/unit/worker.test.ts:152:32)
+
+  ● worker unit tests › system monitor disabled › shutdown › should ignore system monitor given it is disabled
+
+    TypeError: worker.shutdown is not a function
+
+      172 |       it('should ignore system monitor given it is disabled', async () => {
+      173 |         // When
+    > 174 |         await worker.shutdown()
+          |                      ^
+      175 |         // Then
+      176 |         expect(webServer.stop).toHaveBeenNthCalledWith(1)
+      177 |         expect(mockProcess.exit).toHaveBeenNthCalledWith(1, 1)
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:174:22)
+
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'mockRestore')
+
+      42 |       })
+      43 |       afterAll(() => {
+    > 44 |         shutdownMock.mockRestore()
+         |                      ^
+      45 |       })
+      46 |       it('should stop and exit with code 1', async () => {
+      47 |         // Given
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:44:22)
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'mockRestore')
+
+      61 |       })
+      62 |       afterAll(() => {
+    > 63 |         shutdownMock.mockRestore()
+         |                      ^
+      64 |         handleSignalSpy.mockRestore()
+      65 |       })
+      66 |       it('should start app server', async () => {
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:63:22)
+
+  ● Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'mockRestore')
+
+      155 |       })
+      156 |       afterAll(() => {
+    > 157 |         shutdownMock.mockRestore()
+          |                      ^
+      158 |         processOnMock.mockRestore()
+      159 |         handleSignalSpy.mockRestore()
+      160 |       })
+
+      at Object.<anonymous> (src/test/unit/worker.test.ts:157:22)
+
+FAIL src/test/unit/utils/cluster.test.ts
+  ● cluster unit tests › Cluster › should return Cluster class
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: called with 0 arguments
+
+    Number of calls: 0
+
+      37 |       // Then
+      38 |       expect(Cluster).toBeTruthy()
+    > 39 |       expect(cpus).toHaveBeenCalledWith()
+         |                    ^
+      40 |     })
+      41 |     describe('instance', () => {
+      42 |       let Cluster
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:39:20)
+
+  ● cluster unit tests › Cluster › instance › should return a cluster instance
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master and exit with code 0
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master with 3 workers
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master with stdout log files
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute master with stderr log files
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › clusterize › should execute worker function
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › launchWorker › should launch a new worker and handle shutdown message
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › reload › should reload workers
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › reload › should ignore falsy worker
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdown › should shutdown all workers
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdown › should ignore falsy worker
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdownWorker › should shutdown worker given worker id
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+  ● cluster unit tests › Cluster › instance › shutdownWorker › should ignore and return false given bad worker id
+
+    TypeError: Cannot read properties of undefined (reading 'mockReturnValue')
+
+      48 |         worker = new nodeCluster.Worker('myworker')
+      49 |         worker.process = { pid: 'mypid' }
+    > 50 |         nodeCluster.fork.mockReturnValue(worker)
+         |                          ^
+      51 |       })
+      52 |       it('should return a cluster instance', () => {
+      53 |         expect(cluster).toHaveProperty('_log', log)
+
+      at Object.<anonymous> (src/test/unit/utils/cluster.test.ts:50:26)
+
+FAIL src/test/unit/utils/logger/index.test.ts
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=undefined and NODE_CONFIG_ENV=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=development
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=test
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=staging
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=preprod
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=production
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=development and NODE_CONFIG_ENV=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=development
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=test
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=production
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=staging
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=preprod
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should initiate correctly logger with NODE_ENV=production and NODE_CONFIG_ENV=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should use correct format with JSON_LOG=undefined
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+  ● Logger unit tests › should use correct format with JSON_LOG=true
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/index.test.ts'
+
+      58 |     }))
+      59 |     winston = require('winston')
+    > 60 |     jest.doMock('../../../../main/utils/logger/transformers', () => ({
+         |          ^
+      61 |       transformers: {
+      62 |         addCustomKeys: jest.fn().mockReturnValue(jest.fn()),
+      63 |         keyToUpperCase: jest.fn().mockReturnValue(jest.fn()),
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/index.test.ts:60:10)
+
+FAIL src/test/unit/utils/helper.test.ts
+  ● helper unit tests › staticImplements › should return a function
+
+    TypeError: helper.staticImplements is not a function
+
+       98 |     it('should return a function', () => {
+       99 |       // When
+    > 100 |       const result = helper.staticImplements()
+          |                             ^
+      101 |       // Then
+      102 |       expect(typeof result).toBe('function')
+      103 |       result(undefined)
+
+      at Object.<anonymous> (src/test/unit/utils/helper.test.ts:100:29)
+
+FAIL src/test/unit/utils/logger/transformers.test.ts
+  ● tranformers unit tests › addCustomKeys › should add keys according to itaas specs
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/transformers.test.ts'
+
+       9 |     }))
+      10 |     winston = require('winston')
+    > 11 |     ;({ transformers } = require('../../../../main/utils/logger/transformers'))
+         |                          ^
+      12 |   })
+      13 |   describe('addCustomKeys', () => {
+      14 |     it('should add keys according to itaas specs', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/transformers.test.ts:11:26)
+
+  ● tranformers unit tests › keyToUpperCase › should put key to upperCase
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/transformers.test.ts'
+
+       9 |     }))
+      10 |     winston = require('winston')
+    > 11 |     ;({ transformers } = require('../../../../main/utils/logger/transformers'))
+         |                          ^
+      12 |   })
+      13 |   describe('addCustomKeys', () => {
+      14 |     it('should add keys according to itaas specs', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/transformers.test.ts:11:26)
+
+  ● tranformers unit tests › removeKeys › should keys from log event
+
+    Cannot find module '../../../../main/utils/logger/transformers' from 'src/test/unit/utils/logger/transformers.test.ts'
+
+       9 |     }))
+      10 |     winston = require('winston')
+    > 11 |     ;({ transformers } = require('../../../../main/utils/logger/transformers'))
+         |                          ^
+      12 |   })
+      13 |   describe('addCustomKeys', () => {
+      14 |     it('should add keys according to itaas specs', () => {
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/logger/transformers.test.ts:11:26)
+
+FAIL src/test/unit/utils/caller.test.ts
+  ● caller unit tests › should return caller source filename and line number
+
+    Cannot find module '../../../main/utils/caller' from 'src/test/unit/utils/caller.test.ts'
+
+       9 |     jest.doMock('stackback')
+      10 |     stackback = require('stackback')
+    > 11 |     ;({ getCaller } = require('../../../main/utils/caller'))
+         |                       ^
+      12 |   })
+      13 |   it('should return caller source filename and line number', () => {
+      14 |     // Given
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/test/unit/utils/caller.test.ts:11:23)
+
+FAIL src/test/unit/index.test.ts
+  ● index unit tests › should import and execute main function given 0 worker in config
+
+    TypeError: Cannot read properties of undefined (reading '_isMockFunction')
+
+      26 |     jest.doMock('../../main/worker')
+      27 |     const runWorker: jest.MockedFunction<Workerable['run']> = require('../../main/worker').run
+    > 28 |     when(runWorker).calledWith().mockResolvedValue()
+         |         ^
+      29 |     // When
+      30 |     require('../../main/index')
+      31 |     // Then
+
+      at when (node_modules/jest-when/src/when.js:184:10)
+      at Object.<anonymous> (src/test/unit/index.test.ts:28:9)
+
+  ● index unit tests › should exit 1 given runWorker throw an error
+
+    TypeError: Cannot read properties of undefined (reading '_isMockFunction')
+
+      44 |     const runWorker: jest.MockedFunction<Workerable['run']> = require('../../main/worker').run
+      45 |     const error = new Error('oops')
+    > 46 |     when(runWorker).calledWith().mockRejectedValue(error)
+         |         ^
+      47 |     // When
+      48 |     require('../../main/index')
+      49 |     // Then
+
+      at when (node_modules/jest-when/src/when.js:184:10)
+      at Object.<anonymous> (src/test/unit/index.test.ts:46:9)
+
+  ● index unit tests › should import and execute main cluster function
+
+    expect(received).not.toHaveBeenCalled()
+
+    Matcher error: received value must be a mock or spy function
+
+    Received has value: undefined
+
+      69 |     // Then
+      70 |     expect(runMaster).toHaveBeenCalledWith()
+    > 71 |     expect(runWorker).not.toHaveBeenCalled()
+         |                           ^
+      72 |   })
+      73 | })
+      74 |
+
+      at Object.<anonymous> (src/test/unit/index.test.ts:71:27)
+
+FAIL src/test/unit/master.test.ts
+  ● master unit tests › should run the cluster
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+    - undefined,
+    + [Function run],
+      {"workers": 0},
+
+    Number of calls: 1
+
+      38 |     // Then
+      39 |     expect(spyClusterConstructor).toHaveBeenCalledWith(log)
+    > 40 |     expect(cluster.clusterize).toHaveBeenCalledWith(runWorker, clusterConfig)
+         |                                ^
+      41 |   })
+      42 | })
+      43 |
+
+      at Object.<anonymous> (src/test/unit/master.test.ts:40:32)
+
+FAIL src/test/unit/log.test.ts
+  ● log unit tests › should create and initialize log
+
+    TypeError: Cannot read properties of undefined (reading '_isMockFunction')
+
+      18 |       init: jest.fn(),
+      19 |     } as unknown as jest.Mocked<Logger>
+    > 20 |     when(getLogger).calledWith(logConfig.name).mockReturnValue(log)
+         |         ^
+      21 |     // When
+      22 |     const result = require('../../main/log')
+      23 |     // Then
+
+      at when (node_modules/jest-when/src/when.js:184:10)
+      at Object.<anonymous> (src/test/unit/log.test.ts:20:9)
+
+FAIL src/test/e2e/hello-world.test.ts (5.095 s)
+  ● e2e tests › hello world › should respond to GET /ping
+
+    thrown: "Exceeded timeout of 5000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       6 |
+       7 | describe('e2e tests', () => {
+    >  8 |   beforeAll(() => e2eServer.start())
+         |   ^
+       9 |   afterAll(() => e2eServer.stop())
+      10 |   describe('hello world', () => {
+      11 |     it('should respond to GET /ping', async () => {
+
+      at src/test/e2e/hello-world.test.ts:8:3
+      at Object.<anonymous> (src/test/e2e/hello-world.test.ts:7:1)
+
+
+  ● Test suite failed to run
+
+    bind EADDRINUSE null:5000
+
+      at process.emit.sharedData.processEmitHook.installedValue [as emit] (node_modules/@cspotcode/source-map-support/source-map-support.js:613:40)
+
+FAIL src/test/e2e/ping.test.ts (5.073 s)
+  ● e2e tests › ping › should respond to GET /ping
+
+    thrown: "Exceeded timeout of 5000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+       6 |
+       7 | describe('e2e tests', () => {
+    >  8 |   beforeAll(() => e2eServer.start())
+         |   ^
+       9 |   afterAll(() => e2eServer.stop())
+      10 |   describe('ping', () => {
+      11 |     it('should respond to GET /ping', async () => {
+
+      at src/test/e2e/ping.test.ts:8:3
+      at Object.<anonymous> (src/test/e2e/ping.test.ts:7:1)
+
+
+  ● Test suite failed to run
+
+    bind EADDRINUSE null:5000
+
+      at process.emit.sharedData.processEmitHook.installedValue [as emit] (node_modules/@cspotcode/source-map-support/source-map-support.js:613:40)
+
+
+Test Suites: 12 failed, 20 passed, 32 total
+Tests:       60 failed, 74 passed, 134 total
+Snapshots:   0 total
+Time:        11.77 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3
+/home/harp/perso/experience/node_modules/jest-worker/build/workers/processChild.js:72
+      throw new TypeError(
+      ^
+
+TypeError: Unexpected request from parent process: s
+    at process.messageListener [90m(/home/harp/perso/experience/[39mnode_modules/[4mjest-worker[24m/build/workers/processChild.js:72:13[90m)[39m
+[90m    at process.emit (node:events:536:35)[39m
+[90m    at emit (node:internal/child_process:950:14)[39m
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)[39m
+
+Node.js v20.19.3

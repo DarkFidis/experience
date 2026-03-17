@@ -9,7 +9,7 @@ describe('unauthorized error unit tests', () => {
     ;({ HttpError } = require('../../../main/errors/http-error'))
     ;({ UnauthorizedError } = require('../../../main/errors/unauthorized-error'))
   })
-  test('should return a UnauthorizedError instance', () => {
+  it('should return a UnauthorizedError instance', () => {
     // Given
     const message = 'oops'
     const orig = new Error('oops')
@@ -24,7 +24,7 @@ describe('unauthorized error unit tests', () => {
       orig,
     )
   })
-  test('should return a UnauthorizedError instance without message', () => {
+  it('should return a UnauthorizedError instance without message', () => {
     // Given
     const orig = new Error('oops')
     // When

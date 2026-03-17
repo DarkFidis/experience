@@ -24,7 +24,7 @@ describe('not found middleware unit tests', () => {
     jest.restoreAllMocks()
   })
   describe('notFound', () => {
-    test('should respond an error', () => {
+    it('should respond an error', () => {
       // Given
       const next = jest.fn()
       // When
@@ -38,7 +38,7 @@ describe('not found middleware unit tests', () => {
         expect(next).not.toHaveBeenCalled()
       }
     })
-    test('should ignore given response is already sent', () => {
+    it('should ignore given response is already sent', () => {
       // Given
       res.setHeadersSent(true)
       const next = jest.fn()

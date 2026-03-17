@@ -1,10 +1,8 @@
-import { HttpErrorable, StaticHttpErrorable } from '../types/errors'
-import { staticImplements } from '../utils/helper'
+import { HttpErrorable } from '../types/errors'
 import { CustomError } from './custom-error'
 import { ErrorCode } from './http-error-codes'
 
-@staticImplements<StaticHttpErrorable>()
-class HttpError extends CustomError implements HttpErrorable {
+export class HttpError extends CustomError implements HttpErrorable {
   protected _code: ErrorCode
   protected _statusCode: number
   protected _extra?: unknown
@@ -34,5 +32,3 @@ class HttpError extends CustomError implements HttpErrorable {
     return this._extra
   }
 }
-
-export { HttpError }

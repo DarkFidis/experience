@@ -1,22 +1,28 @@
-const { resolve } = require('path')
-const { name } = require('./package.json')
+import { resolve } from 'node:path'
+import { name } from './package.json'
+
+import allThresholds from './coverage-threshold-all'
+import e2eThresholds from './coverage-threshold-e2e.json'
+import integrationThresholds from './coverage-threshold-integration.json'
+import unitThresholds from './coverage-threshold-unit.json'
+
 const coverageThreshold = {
-  all: require('./coverage-threshold-all'),
-  e2e: require('./coverage-threshold-e2e'),
-  integration: require('./coverage-threshold-integration'),
-  unit: require('./coverage-threshold-unit'),
+  all: allThresholds,
+  e2e: e2eThresholds,
+  integration: integrationThresholds,
+  unit: unitThresholds,
 }
 
 const baseDir = __dirname
 
-module.exports = {
+export default {
   clearMocks: true,
   collectCoverageFrom: ['src/main/**/!(*.d)*.ts'],
   coverageDirectory: resolve(baseDir, 'dist', 'coverage', 'all'),
   coverageReporters: ['text', 'html'],
   coverageThreshold: { global: coverageThreshold },
   displayName: name,
-  globalSetup: resolve(baseDir, 'jest-global-setup.js'),
+  globalSetup: resolve(baseDir, 'jest-global-setup.ts'),
   modulePathIgnorePatterns: ['<rootDir>/dist/', '<rootDir>/tmp/'],
   preset: 'ts-jest',
   rootDir: baseDir,

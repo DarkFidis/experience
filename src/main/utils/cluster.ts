@@ -1,25 +1,16 @@
-import {
-  Address,
-  ClusterSettings,
-  fork,
-  isMaster,
-  on as clusterOn,
-  setupMaster,
-  Worker,
-  workers,
-} from 'cluster'
-import { openSync } from 'fs'
-import * as mkdirp from 'mkdirp'
-import { cpus } from 'os'
 import { Logger } from 'winston'
+import type { Address, ClusterSettings, Worker } from 'node:cluster'
+import cluster from 'node:cluster'
+import { openSync } from 'node:fs'
+import { mkdirp } from 'mkdirp'
+import { cpus } from 'node:os'
 
-import { Clusterable, ClusterConfig, StaticClusterable } from '../types/cluster'
-import { repeat, staticImplements } from './helper'
+import { Clusterable, ClusterConfig } from '../types/cluster'
+import { repeat } from './helper'
 
 const defaultWorkers = cpus().length
 
-@staticImplements<StaticClusterable>()
-class Cluster implements Clusterable {
+export class Cluster implements Clusterable {
   protected _log: Logger
 
   constructor(log: Logger) {
@@ -28,13 +19,13 @@ class Cluster implements Clusterable {
 
   public clusterize(fn: () => Promise<void>, clusterConfig: ClusterConfig): void {
     const log = this._log
-    if (!isMaster) {
+    if (!cluster.isPrimary) {
       void fn().then(() => {
         log.debug('clusterized function ended')
       })
       return
     }
-    const noWorkers = clusterConfig.workers !== undefined ? clusterConfig.workers : defaultWorkers
+    const noWorkers = clusterConfig.workers ?? defaultWorkers
     const settings: ClusterSettings = { ...clusterConfig.settings }
     if (clusterConfig.stdoutFile || clusterConfig.stderrFile) {
       settings.stdio = ['pipe', 'pipe', 'pipe', 'ipc']
@@ -50,26 +41,26 @@ class Cluster implements Clusterable {
       }
     }
     log.info(`going to launch ${noWorkers} workers.`)
-    setupMaster(settings)
-    clusterOn('fork', (worker: Worker) => {
+    cluster.setupMaster(settings)
+    cluster.on('fork', (worker: Worker) => {
       const id = worker.id
       const pid = worker.process.pid
       log.warning(`worker #${id} (pid:${pid}) forked`)
     })
-    clusterOn('online', (worker: Worker) => {
+    cluster.on('online', (worker: Worker) => {
       const id = worker.id
       const pid = worker.process.pid
       log.warning(`worker #${id} (pid:${pid}) is online`)
     })
-    clusterOn('listening', (worker: Worker, address: Address) => {
+    cluster.on('listening', (worker: Worker, address: Address) => {
       const id = worker.id
       const pid = worker.process.pid
       log.warning(`worker #${id} (pid:${pid}) is listening to port ${address.port}`)
     })
-    clusterOn('exit', (worker: Worker, code: number) => {
+    cluster.on('exit', (worker: Worker, code: number, signal: string) => {
       const workerId = worker.id
       const pid = worker.process.pid
-      log.warning(`worker #${workerId} (pid:${pid}) died with code: ${code}`)
+      log.warning(`worker #${workerId} (pid:${pid}) died with code: ${code} and signal: ${signal}`)
       if (code !== 0) {
         this.launchWorker(noWorkers)
       }
@@ -85,11 +76,11 @@ class Cluster implements Clusterable {
   public launchWorker(workersCount: number): void {
     const log = this._log
     log.warning('launching a new worker...')
-    fork({ CLUSTER_WORKERS: workersCount })
+    cluster.fork({ CLUSTER_WORKERS: workersCount })
   }
 
   public reload(): void {
-    const items = Object.values(workers)
+    const items = Object.values(cluster.workers || [])
     items.forEach((worker) => {
       if (!worker) {
         return
@@ -103,7 +94,7 @@ class Cluster implements Clusterable {
   }
 
   public shutdown(): void {
-    Object.values(workers).forEach((worker) => {
+    Object.values(cluster.workers || []).forEach((worker) => {
       if (!worker) {
         return
       }
@@ -116,7 +107,7 @@ class Cluster implements Clusterable {
 
   public shutdownWorker(workerId: number): boolean {
     const log = this._log
-    const worker: Worker | undefined = workers[workerId]
+    const worker: Worker | undefined = cluster.workers?.[workerId]
     if (!worker) {
       return false
     }
@@ -126,5 +117,3 @@ class Cluster implements Clusterable {
     return true
   }
 }
-
-export { Cluster }

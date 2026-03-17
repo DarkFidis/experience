@@ -9,7 +9,7 @@ describe('helper unit tests', () => {
     helper = require('../../../main/utils/helper')
   })
   describe('asCallback', () => {
-    test('should invoke callback from promise with resolved value', (done) => {
+    it('should invoke callback from promise with resolved value', (done) => {
       // Given
       const expectedValue = 'myvalue'
       const promiseFactory = jest.fn()
@@ -24,7 +24,7 @@ describe('helper unit tests', () => {
         done()
       })
     })
-    test('should invoke callback from promise with rejected error', (done) => {
+    it('should invoke callback from promise with rejected error', (done) => {
       // Given
       const promiseFactory = jest.fn()
       const expectedError = new Error('myerror')
@@ -41,7 +41,7 @@ describe('helper unit tests', () => {
     })
   })
   describe('fromCallback', () => {
-    test('should return a resolved promise with value from callback', async () => {
+    it('should return a resolved promise with value from callback', async () => {
       // Given
       const expectedValue = 'myvalue'
       const fn: (cb) => void = (cb) => {
@@ -54,7 +54,7 @@ describe('helper unit tests', () => {
       const result = await promise
       expect(result).toEqual(expectedValue)
     })
-    test('should return a rejected promise with error from callback', async () => {
+    it('should return a rejected promise with error from callback', async () => {
       // Given
       const expectedError = new Error('myerror')
       const fn: (cb) => void = (cb) => {
@@ -63,7 +63,7 @@ describe('helper unit tests', () => {
       // When
       const promise = helper.fromCallback(fn)
       // Then
-      await expect(promise).rejects.toThrowError(expectedError)
+      await expect(promise).rejects.toThrow(expectedError)
     })
   })
   describe('isArray', () => {
@@ -81,7 +81,7 @@ describe('helper unit tests', () => {
     })
   })
   describe('repeat', () => {
-    test('should repeat 3 times', () => {
+    it('should repeat 3 times', () => {
       // Given
       const iterator = jest.fn()
       const count = 3
@@ -94,15 +94,6 @@ describe('helper unit tests', () => {
       expect(iterator).toHaveBeenCalledTimes(count)
     })
   })
-  describe('staticImplements', () => {
-    test('should return a function', () => {
-      // When
-      const result = helper.staticImplements()
-      // Then
-      expect(typeof result).toEqual('function')
-      result(undefined)
-    })
-  })
   describe('toExpressErrorMw', () => {
     let mockAsCallback: jest.SpyInstance
     beforeAll(() => {
@@ -111,7 +102,7 @@ describe('helper unit tests', () => {
     afterAll(() => {
       mockAsCallback.mockRestore()
     })
-    test('should return an express error middleware function given a promise', () => {
+    it('should return an express error middleware function given a promise', () => {
       // Given
       const err = new Error('oops')
       const req = {} as Request
@@ -141,7 +132,7 @@ describe('helper unit tests', () => {
     afterAll(() => {
       mockAsCallback.mockRestore()
     })
-    test('should return an express middleware function given a promise', () => {
+    it('should return an express middleware function given a promise', () => {
       // Given
       const req = {} as Request
       const res = {} as Response

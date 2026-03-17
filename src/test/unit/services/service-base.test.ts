@@ -48,13 +48,13 @@ describe('service base unit tests', () => {
       beforeEach(() => {
         myServiceBase = new MyServiceBase()
       })
-      test('should provide state properties', () => {
+      it('should provide state properties', () => {
         // When
         // Then
         expect(myServiceBase.state).toEqual({ started: false, stopping: false })
       })
       describe('init', () => {
-        test('should initialize given options', () => {
+        it('should initialize given options', () => {
           // Given
           const opt: Partial<MyServiceBaseConfig> = {
             foo: 'hello',
@@ -75,27 +75,27 @@ describe('service base unit tests', () => {
         afterAll(() => {
           initSpy.mockRestore()
         })
-        test('should start', async () => {
+        it('should start', async () => {
           // Given
           when(runSpy).calledWith().mockResolvedValue(true)
           // When
           const result = await myServiceBase.start()
           // Then
-          expect(result).toEqual(true)
-          expect(myServiceBase.state.started).toEqual(true)
+          expect(result).toBe(true)
+          expect(myServiceBase.state.started).toBe(true)
           expect(runSpy).toHaveBeenCalledWith()
         })
-        test('should fail to start', async () => {
+        it('should fail to start', async () => {
           // Given
           when(runSpy).calledWith().mockResolvedValue(false)
           // When
           const result = await myServiceBase.start()
           // Then
-          expect(result).toEqual(false)
+          expect(result).toBe(false)
           expect(myServiceBase.state).toEqual({ started: false, stopping: false })
           expect(runSpy).toHaveBeenCalledWith()
         })
-        test('should not start given already started', async () => {
+        it('should not start given already started', async () => {
           // Given
           when(runSpy).calledWith().mockResolvedValue(true)
           await myServiceBase.start()
@@ -103,14 +103,14 @@ describe('service base unit tests', () => {
           // When
           const result = await myServiceBase.start()
           // Then
-          expect(result).toEqual(false)
+          expect(result).toBe(false)
           expect(myServiceBase.state).toEqual({ started: true, stopping: false })
           expect(initSpy).not.toHaveBeenCalled()
           expect(runSpy).not.toHaveBeenCalled()
         })
       })
       describe('stop', () => {
-        test('should stop', async () => {
+        it('should stop', async () => {
           // Given
           when(runSpy).calledWith().mockResolvedValue(true)
           await myServiceBase.start()
@@ -120,11 +120,11 @@ describe('service base unit tests', () => {
           // Then
           expect(myServiceBase.state).toEqual({ started: true, stopping: true })
           const result = await promise
-          expect(result).toEqual(true)
+          expect(result).toBe(true)
           expect(myServiceBase.state).toEqual({ started: false, stopping: false })
           expect(endSpy).toHaveBeenCalled()
         })
-        test('should fail to stop', async () => {
+        it('should fail to stop', async () => {
           // Given
           when(runSpy).calledWith().mockResolvedValue(true)
           await myServiceBase.start()
@@ -134,19 +134,19 @@ describe('service base unit tests', () => {
           // Then
           expect(myServiceBase.state).toEqual({ started: true, stopping: true })
           const result = await promise
-          expect(result).toEqual(false)
+          expect(result).toBe(false)
           expect(myServiceBase.state).toEqual({ started: true, stopping: false })
           expect(endSpy).toHaveBeenCalled()
         })
-        test('should not stop given already stopped', async () => {
+        it('should not stop given already stopped', async () => {
           // When
           const result = await myServiceBase.stop()
           // Then
-          expect(result).toEqual(false)
+          expect(result).toBe(false)
           expect(myServiceBase.state).toEqual({ started: false, stopping: false })
           expect(endSpy).not.toHaveBeenCalled()
         })
-        test('should not stop given already stopping', async () => {
+        it('should not stop given already stopping', async () => {
           // Given
           when(runSpy).calledWith().mockResolvedValue(true)
           await myServiceBase.start()
@@ -157,7 +157,7 @@ describe('service base unit tests', () => {
           // When
           const result = await myServiceBase.stop()
           // Then
-          expect(result).toEqual(false)
+          expect(result).toBe(false)
           expect(myServiceBase.state).toEqual({ started: false, stopping: false })
           expect(endSpy).not.toHaveBeenCalled()
           await promise
